@@ -1,12 +1,9 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>PLADETUR Santiago 2026–2036</title>
+<meta name="description" content="Visor interactivo del Plan Estratégico de Desarrollo Turístico de la comuna de Santiago 2026–2036.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Public+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
 <style>
 /* Layout: civic planning console — PLADETUR banner + navy brand band, sticky tabs, filter row, cards → drawer detail, Gantt 2026–2036 */
 :root{
@@ -16,9 +13,9 @@
   --le1:#D0392B; --le2:#2B63B5; --le3:#C98200; --le4:#00957E; --le5:#A0469B;
   --n-EST:#E3EFD7; --n-GES:#F7DCEB; --n-PRG:#DCE3F4; --n-INV:#FCE0C8; --n-NOR:#FFF0B8; --n-ink:#1d2533;
   --cell-off:#EEEBE2;
-  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
-  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-display:"Gabarito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-body:"Gabarito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"Gabarito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --shadow:0 12px 40px rgba(22,32,46,.18);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -35,12 +32,12 @@
   --cell-off:#252A32; --shadow:0 12px 40px rgba(0,0,0,.5); color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15.5px;line-height:1.5;margin:0;font-variant-numeric:tabular-nums}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:20px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
-.mono{font-family:var(--f-mono);font-size:.78em;letter-spacing:.02em}
+.mono{font-family:var(--f-mono);font-size:.8em;letter-spacing:.03em;font-weight:600}
 .eyebrow{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;font-weight:700;color:var(--muted)}
 
 /* masthead */
@@ -52,11 +49,15 @@ button{font:inherit;color:inherit}
 .sitelink{display:inline-flex;margin-top:12px;font-size:.82rem;font-weight:700;color:var(--band-ink);text-decoration:none;border:1px solid rgba(243,235,220,.35);border-radius:999px;padding:5px 12px}
 .sitelink:hover{background:rgba(243,235,220,.12)}
 .banner{display:block;width:100%;max-width:1600px;margin:0 auto;aspect-ratio:4/1;object-fit:cover}
-.mast .wrap{padding-block:22px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px 34px;align-items:start}
+.mast .wrap{padding-block:20px 24px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start}
+.visblock{background:var(--band);color:var(--band-ink);border-radius:16px;padding:34px 36px 36px;margin-top:28px}
+@media (max-width:760px){.visblock{padding:24px 18px;margin-top:20px;border-radius:12px}.visblock .vision{padding-left:16px}}
 .mast .eyebrow{color:var(--band-ink);opacity:.72}
-.mast .sub{font-family:var(--f-display);font-size:1.5rem;font-weight:800;margin-top:6px;line-height:1.15}
-.vision{font-size:.98rem;line-height:1.55;border-left:4px solid var(--focus);padding-left:14px;max-width:70ch}
-.vision b{font-family:var(--f-display);display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--focus)}
+.mast .sub{font-family:var(--f-display);font-size:1.25rem;font-weight:700;margin-top:4px;line-height:1.15;opacity:.9}
+.vision{border-left:6px solid var(--focus);padding:4px 0 4px 26px}
+.vision p{margin:0;font-family:var(--f-display);font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.28;font-weight:600;letter-spacing:-.005em;max-width:46ch;text-wrap:pretty}
+.vision p+p{margin-top:16px;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.45;font-weight:400;opacity:.88;max-width:68ch}
+.vision b{font-family:var(--f-display);display:block;font-size:.9rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:12px;color:var(--focus)}
 .kpis{display:flex;flex-wrap:wrap;gap:0;border-top:1px solid rgba(243,235,220,.25);grid-column:1/-1}
 .kpi{padding:12px 18px 2px 0;margin-right:18px}
 .kpi strong{display:block;font-family:var(--f-display);font-size:2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
@@ -211,11 +212,11 @@ table.g tr.ini:hover td,table.g tr.arow:hover td{filter:brightness(.97)}
 .ph .yrs2{font-family:var(--f-mono);font-size:.78rem;color:var(--muted)}
 .ph p{margin:6px 0 0;font-size:.86rem;color:var(--fg2)}
 .cal{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--line2)}
-.cal li{position:relative;padding:0 0 14px 22px}
-.cal li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
-.cal li.k::before{background:var(--band);border-color:var(--band-ink)}
+.cal>li{position:relative;padding:0 0 14px 22px}
+.cal>li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--fg)}
+.cal>li.k::before{background:var(--band);border-color:var(--band-ink)}
 .cal .yy{font-family:var(--f-display);font-weight:800;font-size:.95rem}
-.cal ul{margin:2px 0 0;padding-left:18px;font-size:.88rem;color:var(--fg2)}
+.cal ul{margin:4px 0 0;padding-left:18px;font-size:.9rem;color:var(--fg2);display:flex;flex-direction:column;gap:4px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:34px;margin-block:18px 40px}
 .vis{display:flex;flex-direction:column;gap:14px}
 .visi{border-left:4px solid var(--lc);padding:2px 0 2px 14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 14px;align-items:start}
@@ -223,6 +224,57 @@ table.g tr.ini:hover td,table.g tr.arow:hover td{filter:brightness(.97)}
 .visi .q{font-family:var(--f-display);font-weight:700;font-size:1rem}
 .visi p{margin:4px 0 0;font-size:.88rem;color:var(--fg2)}
 section[hidden]{display:none}
+/* el plan */
+.pblock{margin-block:30px 38px}
+.ph2{font-size:1.7rem;font-weight:800;margin:4px 0 12px;max-width:42ch}
+.objs{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;counter-reset:o}
+.objs li{background:var(--surface);padding:12px 14px 14px;counter-increment:o;display:flex;flex-direction:column;gap:4px}
+.objs li::before{content:counter(o,decimal-leading-zero);font-weight:700;font-size:.78rem;color:var(--muted)}
+.objs b{font-family:var(--f-display);font-size:.98rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fg);line-height:1.1}
+.objs span{font-size:.88rem;color:var(--fg2);line-height:1.4}
+.ph3{font-size:1.2rem;font-weight:800;margin:4px 0 10px}
+.cifras{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cifras>div{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:3px}
+.cifras strong{font-family:var(--f-display);font-size:2.6rem;font-weight:800;line-height:1}
+.cifras span{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:var(--fg)}
+.cifras em{font-style:normal;font-size:.84rem;color:var(--fg2);line-height:1.35;margin-top:4px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.lcard{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--lc);border-radius:12px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.lcard .lh{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;align-items:center}
+.lcard .logo{width:64px;height:64px}
+.lcard h3{font-size:1.3rem;font-weight:800}
+.lcard .q{font-size:.98rem;font-weight:600;color:var(--fg);line-height:1.35}
+.lstats{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;color:var(--fg2);border-block:1px solid var(--line);padding-block:8px}
+.lstats b{font-family:var(--f-display);font-size:1.15rem;font-weight:800;color:var(--fg);margin-right:3px}
+.lcard .lv{font-size:.9rem;color:var(--fg2);margin:0;line-height:1.5}
+.lcard .lv::before{content:"Visión de la línea";display:block;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lc);margin-bottom:3px}
+.lcomps{margin:0;padding:0;list-style:none;font-size:.86rem;display:flex;flex-direction:column;gap:3px}
+.lcomps li{display:grid;grid-template-columns:28px minmax(0,1fr);color:var(--fg)}
+.lcomps li span{font-weight:700;color:var(--muted)}
+.lcard .go{margin-top:auto;align-self:flex-start;border:1px solid var(--line2);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:.84rem;font-weight:700;cursor:pointer}
+.lcard .go:hover{border-color:var(--fg)}
+.keys{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.keys em{font-style:normal;font-weight:700;color:var(--fg)}
+table.nattbl{border-collapse:collapse;width:100%;min-width:620px;font-size:.88rem;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table.nattbl th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line2)}
+table.nattbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg2)}
+table.nattbl td:nth-child(2){font-weight:700;color:var(--fg);white-space:nowrap}
+table.nattbl th.r{text-align:right}
+table.nattbl td.r{text-align:right;font-family:var(--f-display);font-weight:800;font-size:1.1rem;color:var(--fg)}
+.note2{font-size:.84rem;color:var(--muted);max-width:100ch;margin:10px 0 0}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 4px}
+.sth{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:2px solid var(--fg);padding-bottom:8px;margin-bottom:12px}
+.sth b{font-family:var(--f-display);font-size:1.15rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em}
+.sth span{font-size:.84rem;color:var(--muted);font-weight:600}
+.secd{margin-top:8px;font-size:.84rem}
+.secd summary{cursor:pointer;font-weight:700;color:var(--muted);font-size:.8rem}
+.secd p{margin:6px 0 0;color:var(--fg2);font-size:.85rem}
+.cons{columns:2 280px;column-gap:28px;margin:6px 0 0;padding-left:18px;font-size:.86rem;color:var(--fg2)}
+.cons li{break-inside:avoid;margin-bottom:4px}
+.dkpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.dkpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cifras{grid-template-columns:repeat(2,minmax(0,1fr))}.cifras>div{padding:14px}.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.objs li:last-child{grid-column:1/-1}.stages{grid-template-columns:1fr}.ph2{font-size:1.4rem}.cifras strong{font-size:2.1rem}.lgrid{grid-template-columns:1fr}}
+
 /* diagnóstico */
 :root{--dv-neg:#D9502F;--dv-mid:#C9C2B3;--dv-pos:#2B63B5;--bar:#2B63B5}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--dv-neg:#FF7A55;--dv-mid:#4A5A62;--dv-pos:#6FA3F0;--bar:#6FA3F0}}
@@ -333,43 +385,30 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
-
 
 <header class="mast">
   <h1 class="sr">PLADETUR Santiago 2026–2036</h1>
-  <div class="bannerwrap"><a class="bannerlink" href="https://www.munistgo.cl/pladetur/" target="_blank" rel="noopener" title="Ir al sitio oficial del PLADETUR en munistgo.cl"><img class="banner" id="bannerImg" alt="PLADETUR, Plan de Turismo Santiago. Ir al sitio oficial en munistgo.cl"></a></div>
+  <div class="bannerwrap"><img class="banner" id="bannerImg" alt="PLADETUR, Plan de Turismo Santiago"></div>
   <div class="wrap">
     <div>
       <div class="eyebrow">Ilustre Municipalidad de Santiago</div>
       <div class="sub">Plan Estratégico de Desarrollo Turístico 2026–2036</div>
-      <a class="sitelink" href="https://www.munistgo.cl/pladetur/" target="_blank" rel="noopener">Sitio oficial · munistgo.cl/pladetur ↗</a>
-    </div>
-    <div class="vision"><b>Nuestra visión</b>Visitar la comuna de Santiago es llegar al corazón de la capital de Chile. En 2036, su patrimonio histórico y arquitectónico convive con una escena gastronómica, artística y cultural que se renueva constantemente. Un lugar seguro, conectado y acogedor, activo durante todo el año, donde el turismo sostenible e inclusivo genera desarrollo local y fortalece el vínculo entre visitantes y residentes.</div>
-    <div class="kpis">
-      <div class="kpi"><strong>5</strong><span>Líneas estratégicas</span></div>
-      <div class="kpi"><strong>21</strong><span>Componentes</span></div>
-      <div class="kpi"><strong>40</strong><span>Iniciativas del núcleo</span></div>
-      <div class="kpi"><strong>115</strong><span>Acciones programadas</span></div>
-      <div class="kpi"><strong>36</strong><span>Iniciativas complementarias</span></div>
-      <div class="kpi"><strong>23</strong><span>Planos</span></div>
     </div>
   </div>
 </header>
 
 <nav class="tabs" aria-label="Secciones">
   <div class="wrap" role="tablist">
-    <button class="tab" role="tab" id="t-estructura" aria-selected="true" data-tab="estructura">Estructura del plan</button>
+    <button class="tab" role="tab" id="t-plan" aria-selected="true" data-tab="plan">El plan</button>
+    <button class="tab" role="tab" id="t-estructura" aria-selected="false" data-tab="estructura">Estructura e iniciativas</button>
     <button class="tab" role="tab" id="t-cronograma" aria-selected="false" data-tab="cronograma">Cronograma 2026–2036</button>
-    <button class="tab" role="tab" id="t-planos" aria-selected="false" data-tab="planos">Planos de iniciativas</button>
+    <button class="tab" role="tab" id="t-planos" aria-selected="false" data-tab="planos">Planos</button>
     <button class="tab" role="tab" id="t-diagnostico" aria-selected="false" data-tab="diagnostico">Diagnóstico y participación</button>
-    <button class="tab" role="tab" id="t-ruta" aria-selected="false" data-tab="ruta">Hoja de ruta</button>
   </div>
 </nav>
 
 <main class="wrap">
-  <div id="filterbar">
+  <div id="filterbar" hidden>
     <div class="filters">
       <input type="search" id="q" placeholder="Buscar iniciativa, acción o unidad…" aria-label="Buscar">
       <div class="chips" id="lineChips" aria-label="Filtrar por línea"></div>
@@ -384,7 +423,87 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
     <div class="count" id="count"></div>
   </div>
 
-  <section id="estructura" role="tabpanel" aria-labelledby="t-estructura">
+  <section id="plan" role="tabpanel" aria-labelledby="t-plan">
+    <div class="visblock">
+      <div class="vision"><b>Nuestra visión</b><p>La comuna de Santiago, corazón de la capital de Chile, será al 2036 un referente nacional e internacional del turismo urbano, donde el patrimonio, la identidad de sus barrios, la gastronomía y la cultura inspiren experiencias auténticas e innovadoras.</p><p>Un destino seguro, dinámico, sostenible y acogedor, con un desarrollo turístico impulsado por la colaboración entre el municipio, la comunidad y el sector privado, y que promueve la revitalización barrial, el desarrollo económico local, la conservación del patrimonio y el bienestar colectivo.</p></div>
+    </div>
+    <div class="pblock">
+      <div class="eyebrow">Nuestro objetivo</div>
+      <h2 class="ph3">Cinco propósitos orientan el plan</h2>
+      <ol class="objs">
+        <li><b>Posicionar</b><span>a Santiago como destino urbano sustentable de clase mundial</span></li>
+        <li><b>Articular</b><span>la oferta turística privada y pública</span></li>
+        <li><b>Generar</b><span>desarrollo y reactivación económica local sostenible</span></li>
+        <li><b>Mejorar</b><span>la experiencia del visitante y la calidad de vida del residente</span></li>
+        <li><b>Diversificar</b><span>la oferta, potenciando barrios en todo el territorio</span></li>
+      </ol>
+    </div>
+
+    <div class="pblock">
+      <div class="eyebrow">Cifras del plan</div>
+      <h2 class="ph2">De lo estratégico a lo operativo</h2>
+      <p class="lead">El PLADETUR organiza su acción en una cadena que va de lo estratégico a lo operativo: cinco líneas estratégicas, componentes con objetivo general propio e iniciativas con objetivo específico, acciones y horizonte de ejecución.</p>
+      <div class="cifras" id="cifras"></div>
+    </div>
+
+    <div class="pblock">
+      <div class="eyebrow">Estructura</div>
+      <h2 class="ph2">Las cinco líneas estratégicas</h2>
+      <p class="lead">Cada línea responde a una pregunta articuladora y se despliega en componentes e iniciativas. Las detonantes responden directamente a esa pregunta y activan el desarrollo del eje; las priorizadas emergen de los temas priorizados por la ciudadanía en la encuesta digital aplicada en los seis sectores territoriales.</p>
+      <div class="lgrid" id="lgrid"></div>
+    </div>
+
+    <div class="pblock">
+      <div class="eyebrow">Cómo leer cada ficha</div>
+      <h2 class="ph2">Claves de lectura</h2>
+      <div class="defs keys">
+        <div class="def"><b>Prioridad</b>Rol de la iniciativa en la cartera. <em>Detonante</em>: responde directamente a la pregunta articuladora de su línea y ordena al resto de la cartera. <em>Priorizada</em>: emerge de un tema priorizado por la ciudadanía en la encuesta digital por sector.</div>
+        <div class="def"><b>Naturaleza</b>Clase de instrumento y, con ello, vía de formulación y financiamiento aplicable. Cinco categorías cerradas, detalladas en el cuadro siguiente.</div>
+        <div class="def"><b>Emplazamiento</b>Ámbito territorial de aplicación dentro de la comuna.</div>
+        <div class="def"><b>Responsable</b>Unidad o unidades municipales a cargo de la ejecución.</div>
+        <div class="def"><b>Indicador de producto</b>Mide lo que la iniciativa entrega. Seguimiento de ejecución, de frecuencia trimestral o semestral.</div>
+        <div class="def"><b>Indicador de resultado</b>Mide el efecto de esa entrega sobre el objetivo específico. Rendición de cuentas, de frecuencia anual.</div>
+      </div>
+      <div class="tblwrap"><table class="nattbl">
+        <thead><tr><th>Código</th><th>Categoría</th><th>Definición · criterio de asignación</th><th class="r">Iniciativas</th></tr></thead>
+        <tbody>
+          <tr><td><span class="nat" style="--n-x:var(--n-EST)">EST</span></td><td>Estudio</td><td>Genera conocimiento, diagnóstico, catastro o criterio técnico que habilita decisiones posteriores. Su producto es un documento que cambia una decisión; no entrega infraestructura ni servicio permanente.</td><td class="r">5</td></tr>
+          <tr><td><span class="nat" style="--n-x:var(--n-INV)">INV</span></td><td>Proyecto de inversión</td><td>Materializa infraestructura, equipamiento, obra o plataforma tecnológica con vida útil definida. Su producto es un activo instalado que requiere operación y mantención posteriores.</td><td class="r">7</td></tr>
+          <tr><td><span class="nat" style="--n-x:var(--n-PRG)">PRG</span></td><td>Programa</td><td>Entrega una prestación o servicio recurrente a beneficiarios identificables durante un período. Su producto es una operación sostenida, con cobertura y presupuesto anual.</td><td class="r">17</td></tr>
+          <tr><td><span class="nat" style="--n-x:var(--n-NOR)">NOR</span></td><td>Instrumento normativo</td><td>Crea, modifica o aplica reglas obligatorias: ordenanzas, declaratorias, protocolos, estándares, registros y certificaciones. Su producto es una norma exigible y fiscalizable.</td><td class="r">7</td></tr>
+          <tr><td><span class="nat" style="--n-x:var(--n-GES)">GES</span></td><td>Instrumento de gestión</td><td>Crea o modifica estructuras, acuerdos, convenios o mecanismos de coordinación y financiamiento del destino. Su producto es una capacidad institucional instalada.</td><td class="r">4</td></tr>
+        </tbody></table></div>
+      <p class="note2">Regla de asignación, en este orden: si la iniciativa crea una regla obligatoria es NOR, aunque incluya capacitación; si crea o modifica una estructura de gobernanza o financiamiento es GES; si su producto principal es un activo físico o tecnológico es INV; si entrega una prestación recurrente es PRG; si solo produce conocimiento es EST. La categoría se determina por el producto principal de la iniciativa completa, nunca por el verbo de una acción individual.</p>
+    </div>
+
+    <div class="pblock">
+      <div class="eyebrow">Calendario del plan</div>
+      <h2 class="ph2">Santiago: un destino turístico de carácter capital</h2>
+      <p class="lead">El instrumento se organiza en tres horizontes de ejecución, coherentes con el plan de inversiones. Cada tramo posee una función estratégica diferenciada dentro de la secuencia de maduración del destino: instalación de condiciones habilitantes, expansión y diversificación de la oferta, y consolidación del posicionamiento internacional.</p>
+      <div class="phases">
+        <div class="ph"><h4>Fase I · Corto plazo</h4><div class="yrs2">2026–2028 · 3 años</div><p>Instalación de gobernanza, corrección de brechas de información y proyectos habilitantes de bajo riesgo.</p></div>
+        <div class="ph"><h4>Fase II · Intermedio</h4><div class="yrs2">2028–2031 · 4 años</div><p>Diversificación territorial y escalamiento de experiencias hacia poniente y sur.</p></div>
+        <div class="ph"><h4>Fase III · Largo plazo</h4><div class="yrs2">2031–2036 · 6 años</div><p>Consolidación de marca, posicionamiento internacional y cierre de brechas estructurales de infraestructura.</p></div>
+      </div>
+      <div class="stages">
+        <div class="stage"><div class="sth"><b>Inicio</b><span>Años 0 a 3</span></div><ul class="cal">
+          <li class="k"><div class="yy">Año 0</div><ul><li>Aprobación del PLADETUR de Santiago 2026–2036</li><li>Formalización del catastro de atractivos SERNATUR</li></ul></li>
+          <li><div class="yy">Año 1</div><ul><li>Obtención del Sello de Distinción Turismo Municipal</li><li>Articulación del modelo de gobernanza</li></ul></li>
+          <li><div class="yy">Año 2</div><ul><li>Implementación de iniciativas detonantes y puesta en marcha del piloto del bus turístico comunal</li><li>Formulación y preparación de iniciativas definidas en el plan</li></ul></li>
+          <li><div class="yy">Año 3</div><ul><li>Formulación y preparación de iniciativas definidas en el plan</li><li>Escalamiento territorial de experiencias hacia poniente y sur</li></ul></li></ul></div>
+        <div class="stage"><div class="sth"><b>Puesta en marcha</b><span>Años 4 a 7</span></div><ul class="cal">
+          <li class="k"><div class="yy">Año 4</div><ul><li>Consolidación de zonas no consolidadas según matriz de evaluación de macrozonas</li><li>Evaluación intermedia del instrumento; ajuste de indicadores y metas de la cartera</li></ul></li>
+          <li><div class="yy">Años 5 a 7</div><ul><li>Ejecución de proyectos, planes y programas</li></ul></li></ul></div>
+        <div class="stage"><div class="sth"><b>Término</b><span>Años 8 a 10</span></div><ul class="cal">
+          <li><div class="yy">Año 8</div><ul><li>Ejecución de proyectos, planes y programas</li></ul></li>
+          <li><div class="yy">Año 9</div><ul><li>Evaluación de resultados de la línea Relato, Marca y Mercados</li><li>Evaluación de resultados de las líneas Gobernanza e Inteligencia y Capacidades Locales</li></ul></li>
+          <li class="k"><div class="yy">Año 10</div><ul><li>Evaluación de resultados de la línea Entorno Habilitante</li><li>Evaluación final del instrumento y formulación del ciclo sucesor, PLADETUR 2037</li></ul></li></ul></div>
+      </div>
+      <button class="secplan" id="toGantt" style="margin:14px 0 0">Ver la programación anual de las 115 acciones</button>
+    </div>
+  </section>
+
+  <section id="estructura" role="tabpanel" aria-labelledby="t-estructura" hidden>
     <div id="estructuraLines"></div>
     <div class="lineblk" id="compBlock">
       <div class="linehead compHead"><span class="logo cmark" aria-hidden="true">+36</span><div><span class="lecode" style="color:var(--accent)">ANEXO · INICIATIVAS COMPLEMENTARIAS</span><h2>Iniciativas complementarias</h2><p>Fortalecen y facilitan la implementación del núcleo. Cada ficha declara su naturaleza, su función y la iniciativa del núcleo con la que se vincula.</p></div></div>
@@ -419,19 +538,19 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
 
 
   <section id="planos" role="tabpanel" aria-labelledby="t-planos" hidden>
-    <p style="max-width:80ch;color:var(--fg2);margin:18px 0 0">Planos de iniciativas por sector territorial. Los planos de línea base están en la pestaña «Diagnóstico y participación». Abre cualquiera para verlo en detalle: acerca con la rueda del mouse, con dos dedos o con los botones, y arrastra para recorrerlo.</p>
+    <p style="max-width:80ch;color:var(--fg2);margin:18px 0 0">Planos de iniciativas por sector territorial, con la propuesta del plan para cada uno. Los planos de línea base están al final de esta pestaña y también en «Diagnóstico y participación». Abre cualquiera para verlo en detalle: acerca con la rueda del mouse, con dos dedos o con los botones, y arrastra para recorrerlo.</p>
     <div id="pgroups"></div>
   </section>
 
   <section id="diagnostico" role="tabpanel" aria-labelledby="t-diagnostico" hidden>
     <nav class="dnav" aria-label="Secciones del diagnóstico">
-      <a href="#d-sintesis">Síntesis</a><a href="#d-foda">FODA comunal</a><a href="#d-fodab">FODA barrial</a><a href="#d-part">Participación</a><a href="#d-planos">Planos de línea base</a><a href="#d-concl">Conclusiones</a>
+      <a href="#d-sintesis">Síntesis</a><a href="#d-foda">FODA comunal</a><a href="#d-fodab">Comuna de barrios</a><a href="#d-part">Participación</a><a href="#d-planos">Planos de línea base</a><a href="#d-concl">Conclusiones</a>
     </nav>
 
     <div class="dblock" id="d-sintesis">
       <div class="eyebrow">Línea base</div>
-      <h2>Un destino con el patrimonio más denso del país, que todavía no logra retener al visitante</h2>
-      <p class="lead">La comuna concentra la mayor densidad de atractivos patrimoniales, culturales y de servicios turísticos de Chile y es la principal puerta de entrada del turismo receptivo. El diagnóstico muestra, sin embargo, una estadía breve, una oferta concentrada en el norte del territorio, una economía nocturna limitada y una percepción de inseguridad que condiciona la experiencia del visitante.</p>
+      <h2>La mayor concentración patrimonial y cultural del país contrasta con un visitante que viene, mira y se va</h2>
+      <p class="lead">La Región Metropolitana es el principal nodo del sistema turístico chileno y la comuna de Santiago ocupa en ella una posición estratégica como núcleo fundacional, administrativo y funcional de la capital. Concentra una de las mayores densidades de atractivos patrimoniales, culturales y de servicios turísticos del país y es un punto central de acceso y distribución del turismo receptivo. Sin embargo, el diagnóstico evidencia desafíos para consolidar su posicionamiento: una estadía promedio breve, una oferta territorialmente concentrada en el sector norte de la comuna, una economía nocturna aún limitada y una percepción de inseguridad que condiciona la experiencia de visitantes y residentes.</p>
       <div class="dkpis">
         <div><strong>438.856</strong><span>habitantes (Censo 2024)</span></div>
         <div><strong>2,5 M</strong><span>personas al día de población flotante</span></div>
@@ -443,12 +562,12 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
         <div><strong>21</strong><span>bares registrados y una sola discoteca: oferta nocturna escasa</span></div>
       </div>
       <div class="themes">
-        <article><h3>Demanda</h3><p>Santiago fue en 2024 la segunda comuna más visitada de Chile y concentra el 30,6 % de la demanda interna del destino Santiago Urbano. La estadía media de 1,8 noches lo ubica como destino de paso. El principal motivo de viaje interno es visitar a familiares y amigos (41,9 %). La demanda se distribuye de forma pareja durante el año, una ventaja frente a los destinos de sol y playa.</p></article>
-        <article><h3>Oferta</h3><p>El catastro de atractivos está dominado por la arquitectura (75,6 %). Los 195 alojamientos formales (≈ 14.700 camas) conviven con 7.096 anuncios activos en Airbnb, y cinco barrios concentran el 73,8 % de la planta hotelera. El Centro Histórico reúne el 26,3 % de la gastronomía.</p></article>
-        <article><h3>Empleo</h3><p>58.395 trabajadores formales se desempeñan en actividades características del turismo (al menos el 4,2 % del empleo comunal). El 45,5 % trabaja a honorarios, el 89 % de las unidades productivas tiene menos de 10 trabajadores y las remuneraciones están 28 % bajo el promedio regional. La brecha salarial de género alcanza 12,3 %.</p></article>
-        <article><h3>Gobernanza</h3><p>La red de actores turísticos reúne 35 actores y 80 relaciones formales. Su conectividad es media-baja (2,35 vínculos por actor) y la coordinación depende de la Municipalidad, que concentra 26 vínculos directos, cerca del 74 % del sistema. Los actores periféricos tienen poca participación efectiva.</p></article>
-        <article><h3>Competitividad</h3><p>El presupuesto municipal de promoción es inferior a USD 250 mil al año, frente a USD 75 millones en Buenos Aires. Santiago bajó del segundo al cuarto lugar de América en turismo de reuniones. El 83 % de los barrios turísticos exitosos analizados tiene coordinación público-privada formal y solo el 25 % mide impactos.</p></article>
-        <article><h3>Percepción</h3><p>El análisis de 75 citas de viajeros resume la imagen del centro como «vigilancia cautelosa con decepción estética». El Museo Precolombino y Lastarria concentran las emociones positivas. La Plaza de Armas y el Mercado Central concentran las negativas. Las guías recomiendan visitar el centro de día y hospedarse en Providencia.</p></article>
+        <article><h3>Demanda</h3><p>En 2024, Santiago fue la segunda comuna más visitada de Chile y concentró el 30,6 % de la demanda interna del destino Santiago Urbano. La estadía media de 1,8 noches evidencia una dinámica de corta permanencia, y el principal motivo de viaje interno es la visita a familiares y amigos (41,9 %). La demanda se distribuye de forma relativamente estable durante el año. Sin embargo, la inseguridad constituye una barrera sistémica: el 75,7 % de las respuestas y el 24,9 % de las ideas libres la identifican como el principal obstáculo.</p></article>
+        <article><h3>Oferta</h3><p>La oferta de atractivos está dominada por la arquitectura (75,6 %), mientras el patrimonio es reconocido como el principal atributo turístico (84,1 %). Persisten brechas en relato, interpretación y programación. La comuna cuenta con 195 alojamientos formales (≈ 14.700 camas) y 7.096 anuncios activos en Airbnb. Cinco barrios concentran el 73,8 % de la planta hotelera y el Centro Histórico el 26,3 % de la gastronomía. Esta concentración contrasta con el potencial de barrios como Yungay, Franklin, Matta Sur y París-Londres.</p></article>
+        <article><h3>Empleo</h3><p>Las actividades características del turismo generan 58.395 empleos formales, equivalentes al menos al 4,2 % del empleo comunal. El sector presenta una alta atomización: el 89 % de las unidades productivas tiene menos de 10 trabajadores y el 45,5 % se desempeña a honorarios. Las remuneraciones están 28 % bajo el promedio regional y la brecha salarial de género alcanza el 12,3 %. Se requiere fortalecer los emprendimientos locales y mejorar la calidad y distribución de los beneficios del turismo.</p></article>
+        <article><h3>Gobernanza</h3><p>La red turística reúne 35 actores y 80 relaciones formales, con una conectividad media-baja de 2,35 vínculos por actor. La Municipalidad concentra cerca del 74 % de las relaciones directas, lo que evidencia una articulación centralizada. Existe una brecha entre valoración y participación: el 87,6 % reconoce el aporte económico del turismo, pero solo el 43,9 % considera que la comunidad participa activamente. Se requieren mecanismos permanentes de coordinación, participación y rendición de cuentas.</p></article>
+        <article><h3>Competitividad</h3><p>La competitividad enfrenta brechas de promoción, posicionamiento y gestión. El presupuesto municipal de promoción es inferior a USD 250 mil anuales, frente a USD 75 millones en Buenos Aires, y Santiago descendió del segundo al cuarto lugar entre los destinos americanos de turismo de reuniones. El 83 % de los barrios turísticos exitosos analizados cuenta con coordinación público-privada formal, mientras solo el 25 % mide impactos. Información, oferta nocturna y conectividad aparecen como brechas abordables mediante plataformas digitales, circuitos seguros, señalética y gestión coordinada.</p></article>
+        <article><h3>Percepción</h3><p>El análisis de 75 citas de viajeros refleja una experiencia ambivalente del centro, sintetizada como «vigilancia cautelosa con decepción estética». El Museo Precolombino y Lastarria concentran las valoraciones positivas, mientras Plaza de Armas y Mercado Central concentran las negativas. Las recomendaciones privilegian visitas diurnas y alojamiento en el sector oriente. La percepción de inseguridad y el deterioro de ciertos entornos condicionan la experiencia y refuerzan la necesidad de articular turismo, seguridad y espacio público.</p></article>
       </div>
     </div>
 
@@ -470,7 +589,7 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
         <article class="fq o"><div class="fl">Oportunidades</div><h3>Las tendencias que favorecen a Santiago</h3><ul>
           <li>Demanda creciente por turismo experiencial, cultural y slow travel en Europa, América del Norte y Asia-Pacífico.</li>
           <li>Barrios con potencial no activado (Yungay, Brasil, Matta Sur, corredores del poniente y sur) que pueden redistribuir flujos con inversión relativamente menor.</li>
-          <li>Datos e instituciones disponibles para un sistema de inteligencia turística alineado con estándares ETIS/INSTO.</li>
+          <li>Datos e instituciones disponibles para un sistema de inteligencia turística alineado con estándares internacionales.</li>
           <li>Recuperación del turismo de reuniones en la región, con demanda latente en ciencia, tecnología, sostenibilidad y salud.</li></ul></article>
         <article class="fq a"><div class="fl">Amenazas</div><h3>Los factores de riesgo externos</h3><ul>
           <li>Percepción de inseguridad: principal barrera de entrada y causa más frecuente de estadías reducidas, con riesgo reputacional de largo plazo.</li>
@@ -482,9 +601,10 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
 
     <div class="dblock" id="d-fodab">
       <div class="eyebrow">Diagnóstico estratégico</div>
-      <h2>FODA barrial por sector</h2>
-      <p class="lead">La estructura territorial de la comuna es heterogénea y requiere una estrategia con enfoque territorial. Cada sector se evalúa en seis dimensiones: atractivos, servicios, entorno, demanda, capacidades y gobernanza.</p>
+      <h2>Santiago, comuna de barrios</h2>
+      <p class="lead">El territorio comunal presenta un desarrollo turístico desigual, en el que coexisten un destino consolidado, sectores con una base patrimonial, cultural o comercial relevante pero insuficientemente articulada, y territorios cuyo potencial depende de mejoras urbanas previas. Esta asimetría se expresa tanto en la localización de los atractivos como en la distribución de la oferta de servicios. Cada sector se evalúa en seis dimensiones: atractivos, servicios, entorno, demanda, capacidades y gobernanza.</p>
       <div class="fbgrid" id="fodaBarrial"></div>
+      <p class="lead" style="margin-top:16px">En conjunto, los seis sectores muestran que la principal brecha del destino no es la disponibilidad de recursos, sino la calidad del entorno urbano, la conectividad entre barrios y una oferta de servicios que reproduce la concentración de los atractivos. Mientras el alojamiento formal se aglomera en el eje histórico, la renta de corta estadía se expande sin regulación hacia barrios residenciales, y los sectores del sur y del poniente carecen de soporte para retener al visitante. Esta configuración limita la distribución de los flujos turísticos más allá del núcleo histórico.</p>
     </div>
 
     <div class="dblock" id="d-part">
@@ -494,7 +614,7 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
         <div><strong>1.038</strong><span>respuestas en la Encuesta de Visión Turística (17 feb – 31 may 2026)</span></div>
         <div><strong>713</strong><span>ideas y propuestas libres analizadas</span></div>
         <div><strong>220</strong><span>niñas, niños y adolescentes en rutas patrimoniales</span></div>
-        <div><strong>+20</strong><span>entrevistas a actores clave (con UTEM)</span></div>
+        <div><strong>+20</strong><span>entrevistas a actores clave</span></div>
         <div><strong>105</strong><span>participantes en 3 talleres territoriales (junio 2026)</span></div>
         <div><strong>299</strong><span>respuestas en la consulta digital de estrategias (jun–jul 2026)</span></div>
       </div>
@@ -519,6 +639,8 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
           <li>Centro Histórico aportó el 27,8 % de las respuestas. Matta Sur, Franklin, Huemul y Viel tuvieron muy pocas, por lo que conviene reforzar la convocatoria allí.</li></ul></div>
         <div class="chartbox"><h3>Niñas, niños y adolescentes (n = 220)</h3><div id="chNNA"></div></div>
       </div>
+      <div class="chartbox"><h3>Comité Consultivo y Mesa de Desarrollo Turístico de Santiago</h3><div class="note">El 9 de junio, el Comité Consultivo reunió a autoridades, gremios, expertos y organismos públicos para lograr acuerdos y proponer ideas que impulsen la reactivación económica, fortalezcan los barrios y proyecten a la capital como un destino atractivo para visitantes nacionales e internacionales.</div>
+        <ul class="cons"><li>Subsecretaría de Turismo</li><li>Gobierno Regional Metropolitano de Santiago</li><li>Municipalidad de Santiago</li><li>Servicio Nacional de Turismo, Región Metropolitana</li><li>Servicio Nacional del Patrimonio Cultural, Región Metropolitana</li><li>Corporación de Fomento de la Producción, Región Metropolitana</li><li>Servicio de Cooperación Técnica, Región Metropolitana</li><li>Federación de Empresas de Turismo de Chile</li><li>Asociación Chilena de Empresas de Turismo</li><li>Confederación de Cámaras de Turismo de Chile</li><li>A.G. Turismo y Comercio del Centro Histórico de Santiago</li><li>Sociedad de Investigadores en Turismo de Chile</li></ul></div>
       <div class="quotes">
         <blockquote>«Santiago tiene, probablemente, el patrimonio histórico más importante del país, pero siento que eso no está posicionado.»<cite>Representante UTEM, entrevistas a actores clave</cite></blockquote>
         <blockquote>«Santiago no necesita más infraestructura, necesita activar su historia y convertir su patrimonio en una experiencia viva para el turista.»<cite>Emprendedora, Encuesta de Visión Turística</cite></blockquote>
@@ -543,46 +665,14 @@ table.heat tr.eje td{font-family:var(--f-display);font-weight:800;text-align:lef
         <li><b>Información, oferta nocturna y conectividad son brechas resolubles.</b> Con 29,8 % y 37,4 % de menciones, son abordables en el mediano plazo con una plataforma digital, circuitos nocturnos seguros y señalética de calidad.</li>
       </ol>
       <div class="implic">
-        <h3>Implicancias para el plan</h3>
-        <p>Sin resolver las condiciones habilitantes de seguridad, entorno urbano e información, la inversión en oferta turística tendrá rendimientos marginales. El posicionamiento como destino urbano sustentable requiere una identidad cohesiva que articule patrimonio, gastronomía, vida barrial y cultura bajo un relato común. La diversificación debe traducirse en un programa explícito de activación de barrios emergentes. El amplio respaldo al potencial económico del turismo es una base de legitimidad para orientar inversión, siempre que los beneficios lleguen de forma visible a la comunidad local.</p>
+        <h3>Implicancias estratégicas</h3>
+        <p>El diagnóstico muestra que la consolidación de Santiago como destino urbano sustentable requiere abordar primero las condiciones habilitantes de seguridad, entorno e información. La estrategia debe articular patrimonio, gastronomía, cultura y vida barrial bajo un relato común; diversificar la oferta mediante la activación de barrios emergentes; ampliar las experiencias nocturnas, y fortalecer la coordinación público-privada y la participación comunitaria. El amplio reconocimiento del aporte económico del turismo constituye una base de legitimidad para orientar inversiones, siempre que sus beneficios sean visibles para las comunidades locales.</p>
         <button class="secplan" id="toStruct">Ver cómo responde el plan en «Estructura del plan»</button>
       </div>
     </div>
   </section>
 
-  <section id="ruta" role="tabpanel" aria-labelledby="t-ruta" hidden>
-    <div style="margin-top:22px">
-      <div class="eyebrow">Horizontes de ejecución</div>
-      <h2 style="font-size:1.6rem;margin-top:4px">Santiago: un destino turístico de carácter capital</h2>
-      <p style="max-width:80ch;color:var(--fg2)">El instrumento se organiza en tres horizontes coherentes con el plan de inversiones. Cada tramo tiene una función estratégica diferenciada dentro de la secuencia de maduración del destino.</p>
-      <div class="phases">
-        <div class="ph"><h4>Fase I · Corto plazo</h4><div class="yrs2">2026–2028</div><p>Instalación de gobernanza, corrección de brechas de información y proyectos habilitantes de bajo riesgo.</p></div>
-        <div class="ph"><h4>Fase II · Intermedio</h4><div class="yrs2">2028–2031</div><p>Diversificación territorial y escalamiento de experiencias hacia poniente y sur.</p></div>
-        <div class="ph"><h4>Fase III · Largo plazo</h4><div class="yrs2">2031–2036</div><p>Consolidación de marca, posicionamiento internacional y cierre de brechas estructurales de infraestructura.</p></div>
-      </div>
-    </div>
-    <div class="two">
-      <div>
-        <div class="eyebrow">Calendario del proyecto</div>
-        <ul class="cal">
-          <li class="k"><div class="yy">Año 0 · Inicio</div><ul><li>Aprobación del PLADETUR de Santiago 2026–2036</li><li>Formalización del catastro de atractivos SERNATUR</li></ul></li>
-          <li><div class="yy">Año 1</div><ul><li>Obtención del Sello de Distinción Turismo Municipal</li><li>Articulación del modelo de gobernanza</li></ul></li>
-          <li><div class="yy">Año 2</div><ul><li>Implementación de iniciativas detonantes y puesta en marcha del piloto del bus turístico comunal</li><li>Formulación y preparación de iniciativas definidas en el plan</li></ul></li>
-          <li><div class="yy">Año 3</div><ul><li>Formulación y preparación de iniciativas definidas en el plan</li><li>Escalamiento territorial de experiencias hacia poniente y sur</li></ul></li>
-          <li class="k"><div class="yy">Año 4 · Puesta en marcha</div><ul><li>Consolidación de zonas no consolidadas según matriz de evaluación de macrozonas</li><li>Evaluación intermedia del instrumento; ajuste de indicadores y metas de la cartera</li></ul></li>
-          <li><div class="yy">Años 5 a 8</div><ul><li>Ejecución de proyectos, planes y programas</li></ul></li>
-          <li class="k"><div class="yy">Año 9 · Término</div><ul><li>Evaluación de resultados de la línea Relato, Marca y Mercados</li><li>Evaluación de resultados de las líneas Gobernanza e Inteligencia y Capacidades Locales</li></ul></li>
-          <li><div class="yy">Año 10</div><ul><li>Evaluación de resultados de la línea Entorno Habilitante</li><li>Evaluación final del instrumento y formulación del ciclo sucesor</li></ul></li>
-        </ul>
-      </div>
-      <div>
-        <div class="eyebrow">Visiones temáticas y preguntas articuladoras</div>
-        <div class="vis" id="visions" style="margin-top:12px"></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="foot">Fuente: PLADETUR Santiago 2026–2036, Ilustre Municipalidad de Santiago (SECPLAN y Subdirección de Turismo). Programación anual tomada de la sección «Programación» del plan. Planos, gráficos de radar del FODA barrial y cifras del diagnóstico extraídos del documento; la página indicada corresponde a la numeración impresa. La asignación a sectores se basa en el campo «Emplazamiento» de cada ficha; «Toda la comuna» aparece en todos los sectores.</div>
+  <div class="foot">Fuente: PLADETUR Santiago 2026–2036, Ilustre Municipalidad de Santiago (Subdirección de Planificación y Sustentabilidad y Subdirección de Turismo). Visión, objetivos, cifras, calendario y textos del diagnóstico según la versión resumida del plan; fichas, programación anual, planos y gráficos de radar según el documento completo, cuya numeración de páginas se indica en cada plano. La asignación a sectores se basa en el campo «Emplazamiento» de cada ficha; «Toda la comuna» aparece en todos los sectores.</div>
 </main>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
   <div class="lbbar"><div class="t"><b id="lbTitle"></b><span id="lbSub"></span></div>
@@ -1158,7 +1248,7 @@ CORE.forEach(c=>{
 const byId=Object.fromEntries(CORE.map(c=>[c.id,c]));
 
 const st={q:"",lines:new Set(),prio:"",nat:"",sec:"",hz:"",color:"line",cl:new Set(),fn:new Set()};
-function load(){try{const t=localStorage.getItem("pladetur-tab");if(t&&document.getElementById(t)&&document.querySelector(`.tab[data-tab="${t}"]`))showTab(t,true);}catch(e){}}
+function load(){try{const t=localStorage.getItem("pladetur-tab-v5");if(t&&document.getElementById(t)&&document.querySelector(`.tab[data-tab="${t}"]`))showTab(t,true);}catch(e){}}
 
 function match(c){
   if(st.lines.size&&!st.lines.has(c.le))return false;
@@ -1315,15 +1405,39 @@ function renderComp(){
 }
 document.getElementById("cgrid").addEventListener("click",e=>{const b=e.target.closest(".v button");if(b)openDrawer(b.dataset.id,b);});
 
-// visions
-document.getElementById("visions").innerHTML=LINES.map(L=>`<div class="visi" style="--lc:${lc(L.n)}">${logo(L.n)}<div class="eyebrow" style="color:${lc(L.n)}">LE${L.n} · ${esc(L.name)}</div><div class="q">“${esc(L.q)}”</div><p>${esc(L.vision)}</p></div>`).join("");
+// el plan: cifras + líneas
+(function(){
+  const nA=CORE.reduce((s,c)=>s+c.actions.length,0);
+  const cnt=(arr,k,v)=>arr.filter(x=>x[k]===v).length;
+  const nComp=LINES.reduce((s,L)=>s+L.comps.length,0);
+  document.getElementById("cifras").innerHTML=[
+    [LINES.length,"Líneas estratégicas","Cada una con su pregunta articuladora y su visión"],
+    [nComp,"Componentes","Con objetivo general propio"],
+    [CORE.length,"Iniciativas del núcleo",`${cnt(CORE,"p","D")} detonantes · ${cnt(CORE,"p","A")} alta · ${cnt(CORE,"p","P")} priorizadas`],
+    [nA,"Acciones programadas","Con horizonte de ejecución 2026–2036"],
+    [COMP.length,"Iniciativas complementarias",`${cnt(COMP,"f","H")} habilitantes · ${cnt(COMP,"f","F")} de profundización · ${cnt(COMP,"f","C")} de continuidad · ${cnt(COMP,"f","O")} de oportunidad`],
+    [PLANOS.length,"Planos","De iniciativas por sector y de línea base"]
+  ].map(([n,l,d])=>`<div><strong>${n}</strong><span>${l}</span><em>${d}</em></div>`).join("");
+  document.getElementById("lgrid").innerHTML=LINES.map(L=>{
+    const li=CORE.filter(c=>c.le===L.n),acts=li.reduce((s,c)=>s+c.actions.length,0);
+    const stt=[[L.comps.length,"componentes"],[li.length,"iniciativas"],[cnt(li,"p","D"),"detonantes"],[cnt(li,"p","P"),"priorizadas"],[cnt(li,"p","A"),"alta"],[acts,"acciones"]].filter(x=>x[0]);
+    return `<article class="lcard" style="--lc:${lc(L.n)}"><div class="lh">${logo(L.n)}<div><span class="lecode" style="color:${lc(L.n)}">LÍNEA ESTRATÉGICA ${L.n}</span><h3>${esc(L.name)}</h3></div></div>
+      <div class="q">“${esc(L.q)}”</div>
+      <div class="lstats">${stt.map(([n,t])=>`<span><b>${n}</b>${t}</span>`).join("")}</div>
+      <p class="lv">${esc(L.vision)}</p>
+      <ul class="lcomps">${L.comps.map(C=>`<li><span>C${C.c}</span>${esc(C.name)}</li>`).join("")}</ul>
+      <button class="go" data-le="${L.n}">Ver sus iniciativas →</button></article>`}).join("");
+  document.getElementById("lgrid").addEventListener("click",e=>{const b=e.target.closest(".go");if(!b)return;const n=+b.dataset.le;
+    st.lines.clear();st.lines.add(n);lineChips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.le===n));render();showTab("estructura");});
+  document.getElementById("toGantt").addEventListener("click",()=>showTab("cronograma"));
+})();
 
 // tabs
 function showTab(t,silent){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
-  ["estructura","cronograma","planos","diagnostico","ruta"].forEach(s=>document.getElementById(s).hidden=s!==t);
+  ["plan","estructura","cronograma","planos","diagnostico"].forEach(s=>document.getElementById(s).hidden=s!==t);
   document.getElementById("filterbar").hidden=!(t==="estructura"||t==="cronograma");
-  try{localStorage.setItem("pladetur-tab",t);}catch(e){}
+  try{localStorage.setItem("pladetur-tab-v5",t);}catch(e){}
   if(!silent)window.scrollTo({top:document.querySelector(".tabs").offsetTop,behavior:"smooth"});
 }
 document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)showTab(b.dataset.tab);});
@@ -1338,8 +1452,8 @@ function render(){
 document.getElementById("count").addEventListener("click",e=>{const b=e.target.closest(".secplan");if(b)openLb(PLANOS.findIndex(p=>p.id===b.dataset.pid),b);});
 
 // planos
-const pcards=(groups,wide)=>groups.map(g=>`<div class="pgroup"><h2>${g==="Sectores"?"Iniciativas por sector":g}</h2><div class="pgrid ${wide?"wide":""}">${PLANOS.map((p,i)=>p.group!==g?"":`<button class="pcard" data-i="${i}"><div class="th"><img src="${p.src}" alt="" loading="lazy" decoding="async"></div><div class="cap"><b>${esc(p.title)}</b><span>PLADETUR, ${p.pages}</span></div></button>`).join("")}</div></div>`).join("");
-document.getElementById("pgroups").innerHTML=pcards(["Sectores"],true);
+const pcards=(groups,wide)=>groups.map(g=>`<div class="pgroup"><h2>${g==="Sectores"?"Iniciativas por sector":g}</h2><div class="pgrid ${wide?"wide":""}">${PLANOS.map((p,i)=>p.group!==g?"":`<button class="pcard" data-i="${i}"${p.id.startsWith("sec_")?` data-sec="${p.id.slice(4)}"`:""}><div class="th"><img src="${p.src}" alt="" loading="lazy" decoding="async"></div><div class="cap"><b>${esc(p.title)}</b><span>PLADETUR, documento completo, ${p.pages}</span></div></button>`).join("")}</div></div>`).join("");
+document.getElementById("pgroups").innerHTML=pcards(["Sectores"],true)+`<div class="pgroup"><h2 style="margin-top:22px">Planos de línea base</h2></div>`+pcards(["Territorio","Oferta turística","Contexto regional"],false);
 document.getElementById("pbase").innerHTML=pcards(["Territorio","Oferta turística","Contexto regional"],false);
 ["pgroups","pbase"].forEach(id=>document.getElementById(id).addEventListener("click",e=>{const b=e.target.closest(".pcard");if(b)openLb(+b.dataset.i,b);}));
 const lb=document.getElementById("lb"),stage=document.getElementById("lbStage"),lbImg=document.getElementById("lbImg");
@@ -1349,7 +1463,7 @@ function fit(){const W=stage.clientWidth,H=stage.clientHeight,iw=lbImg.naturalWi
 function zoomAt(f,cx,cy){const ns=Math.min(Math.max(sc*f,fitSc*.8),fitSc*10);tx=cx-(cx-tx)*(ns/sc);ty=cy-(cy-ty)*(ns/sc);sc=ns;apply();}
 let lbSet=[];
 function step(d){const k=lbSet.indexOf(cur);show(lbSet[(k+d+lbSet.length)%lbSet.length]);}
-function show(i){cur=i;const p=PLANOS[cur];document.getElementById("lbTitle").textContent=p.title;document.getElementById("lbSub").textContent=`${p.group} · PLADETUR Santiago 2026–2036, ${p.pages}`;lbImg.alt=p.title;lbImg.onload=fit;lbImg.src=p.src;if(lbImg.complete)fit();}
+function show(i){cur=i;const p=PLANOS[cur];document.getElementById("lbTitle").textContent=p.title;document.getElementById("lbSub").textContent=(p.id.startsWith("sec_")&&window.__SECSTRAT&&window.__SECSTRAT[p.id.slice(4)])?`Propuesta: ${window.__SECSTRAT[p.id.slice(4)]}`:`${p.group} · PLADETUR Santiago 2026–2036, documento completo, ${p.pages}`;lbImg.alt=p.title;lbImg.onload=fit;lbImg.src=p.src;if(lbImg.complete)fit();}
 function openLb(i,from){if(i<0)return;lbFrom=from||document.activeElement;if(!drawer.hidden)closeDrawer();lb.hidden=false;document.body.style.overflow="hidden";const g=PLANOS[i].group==="Sectores";lbSet=PLANOS.map((p,k)=>(p.group==="Sectores")===g?k:-1).filter(k=>k>=0);show(i);document.getElementById("lbClose").focus();}
 function closeLb(){lb.hidden=true;document.body.style.overflow="";if(lbFrom&&document.body.contains(lbFrom))lbFrom.focus();}
 document.getElementById("lbClose").onclick=closeLb;
@@ -1401,13 +1515,20 @@ const hmax=28;
 document.getElementById("heat").innerHTML=`<colgroup><col><col class="c"><col class="c"><col class="c"></colgroup><thead><tr><th class="l">Línea de acción</th><th>Sur</th><th>Poniente</th><th>Oriente</th></tr></thead><tbody>`+TA.map(([eje,rows])=>`<tr class="eje"><td colspan="4">${eje}</td></tr>`+rows.map(r=>`<tr><td class="l">${r[0]}</td>${r.slice(1).map(v=>{const p=Math.round(v/hmax*85);return `<td style="background:color-mix(in srgb,var(--bar) ${p}%,var(--cell-off));color:${p>48?"#fff":"var(--fg)"}" title="${r[0]}: ${v} puntos">${v}</td>`}).join("")}</tr>`).join("")).join("")+`</tbody>`;
 
 // FODA barrial
+const SECTXT={NO:"El Nororiente, que comprende el Centro Histórico, Santa Lucía–Forestal y Santa Ana, es el principal destino turístico consolidado de la comuna. Como centro fundacional, cívico e histórico del país, reúne una alta concentración de patrimonio, instituciones y servicios, junto con los mayores flujos de transeúntes de la ciudad. Alberga atractivos de jerarquía internacional, como la Plaza de Armas, el Palacio de La Moneda, el Cerro Santa Lucía, el Museo Nacional de Bellas Artes y el Mercado Central; el Centro Histórico y Santa Lucía–Forestal reúnen el 46,0 % de los recursos del catastro comunal. Los tres barrios suman 107 establecimientos de alojamiento formal (54,9 %): Santa Lucía–Forestal es el núcleo de mayor densidad, con 53 (27,2 %), seguido por el Centro Histórico, con 31, y Santa Ana, con 23. El Centro Histórico lidera también la gastronomía comunal, con 127 locales, y Santa Lucía–Forestal encabeza la renta de corta estadía, con el 19,5 % de las unidades en plataformas. Es el único sector donde la oferta formal y la informal compiten directamente.",
+NP:"El Norponiente posee una fuerte base patrimonial y cultural, con una alta concentración de creadores y espacios culturales y el 57,3 % de su territorio bajo protección patrimonial. El Barrio Yungay, con reconocimiento internacional, concentra el 14,2 % de los recursos comunales y se integra al corredor museístico Yungay–Quinta Normal, junto al barrio Brasil y Concha y Toro. En contraste, el sector reúne solo 31 establecimientos de alojamiento formal (15,9 %), 18 en Brasil y 13 en Yungay, con predominio de hostales, residenciales y una incipiente oferta boutique. Su fortaleza es gastronómica: Yungay, con 77 locales, y Brasil, con 71, son después del Centro Histórico los barrios con mayor oferta de restauración. La renta de corta estadía es aún moderada, pero exige seguimiento por el carácter residencial de ambos barrios y el riesgo de desplazamiento de residentes y creadores.",
+CO:"El Centro Oriente combina una alta conectividad con una oferta patrimonial dispersa, en la que destacan el barrio París-Londres, el Palacio Cousiño y la Iglesia de San Francisco, además del entorno de Parque Almagro, que aporta el 9,7 % de los recursos. Su planta formal es intermedia: Parque Almagro cuenta con 19 establecimientos, orientados a los segmentos económico y estándar, y San Borja con 14, vinculados a la demanda académica. La gastronomía se distribuye entre Parque Almagro y Santa Isabel, con 37 locales cada uno, y San Borja, con 28. Su rasgo distintivo es la expansión de la renta de corta estadía: Parque Almagro, Santa Isabel y San Borja concentran en conjunto cerca del 41 % de las unidades en plataformas, en edificios residenciales densificados sin servicios turísticos formales.",
+CP:"El Centro Poniente presenta un potencial turístico no consolidado. Su dinámica responde a una alta población flotante, a la presencia de conexiones intermodales y a una fuerte vocación universitaria y comercial, que genera desplazamientos cotidianos sin permanencia recreativa. La oferta de servicios se ajusta a esa demanda: residenciales y alojamientos de bajo estándar en República, Ejército y Meiggs, una presencia marginal de renta de corta estadía y una gastronomía básica, con República (29 locales) como principal concentración. Sus brechas son estructurales e incluyen hacinamiento, comercio informal, deterioro urbano y percepción de inseguridad, lo que sitúa su activación turística como un objetivo condicionado a una intervención urbana integral.",
+SO:"El Suroriente es un destino emergente de identidad popular y patrimonio industrial, sustentado en una fuerte actividad comercial que tiene en el Persa Biobío y el Mercado Franklin, con cerca de 4.500 puestos, sus principales referentes. Esta vocación se refleja en la gastronomía de Franklin (34 locales) y Sierra Bella (33), orientada principalmente a residentes y compradores metropolitanos. En contraste con su capacidad de convocatoria, el sector prácticamente carece de alojamiento formal, lo que impide estadías prolongadas en un territorio que constituye uno de los ejes de diferenciación del destino.",
+SP:"El Surponiente concentra un potencial turístico basado en el patrimonio ferroviario y los parques urbanos, con el Parque O’Higgins y el Movistar Arena como atractivos de convocatoria metropolitana. Su oferta de servicios es la más débil de la comuna: no registra alojamiento formal y la gastronomía se limita a servicios básicos asociados a los equipamientos, lo que impide retener el gasto de los flujos que generan los eventos masivos. Sus brechas son la fragmentación urbana, la baja conectividad, el uso estacional y la falta de articulación turística entre sus recursos."};
 const FB=[["NO","Nororiente","Destino consolidado bajo presión de saturación","Principal polo turístico de la comuna, con una concentración excepcional de patrimonio urbano, institucional y cívico. La intensidad de uso, el comercio informal, el deterioro del mobiliario y la inseguridad percibida reducen la permanencia: opera más como espacio de llegada y tránsito que de estadía.","Mejorar la experiencia de visita con seguridad preventiva, gestión del espacio público, mantenimiento, señalética e integración con circuitos que redistribuyan flujos hacia otros barrios."],
 ["NP","Norponiente","Patrimonio vivo y economía creativa","Uno de los conjuntos patrimoniales más singulares, con un distrito creativo de galerías, talleres y librerías; el Barrio Yungay es su principal expresión. El deterioro del entorno, el vandalismo y la fragilidad de los emprendimientos culturales amplían la brecha entre el valor de sus recursos y la experiencia del visitante.","Recuperar el espacio público, apoyar a las industrias culturales e impulsar circuitos que consoliden el sector como distrito patrimonial y creativo."],
 ["CO","Centro Oriente","Patrimonio disperso con baja integración turística","Recursos de relevancia como el Barrio París-Londres, el Palacio Cousiño, la Iglesia San Francisco y el Barrio Dieciocho, insertos en un tejido de alta densificación residencial. Los atractivos funcionan aislados y el sector se usa sobre todo como área de alojamiento.","Estructurar circuitos temáticos con conexiones peatonales y ciclistas, infraestructura interpretativa y espacios públicos de estancia."],
 ["CP","Centro Poniente","Potencial latente de largo plazo","Combina patrimonio, instituciones educacionales y de salud, comercio diverso y alta accesibilidad por su cercanía a terminales y transporte público. Su consolidación está condicionada por el deterioro urbano, el hacinamiento, el comercio informal y las deficiencias de seguridad e iluminación.","Combinar acciones de contención en el corto plazo con regeneración urbana progresiva, como distrito de comercio, servicios y turismo urbano."],
 ["SO","Suroriente","Comercio tradicional como experiencia turística","Identidad comercial sólida con el Persa Biobío y el Mercado Matadero Franklin, y cerca de 4.500 locales que generan un flujo importante de visitantes. Persisten déficits de infraestructura, congestión, baja caminabilidad e inseguridad percibida.","Ampliar la vocación comercial hacia experiencias de patrimonio industrial, oficios y gastronomía popular, con mejoras urbanas y gobernanza comercial."],
 ["SP","Surponiente","Patrimonio ferroviario y recreación metropolitana","El Parque O'Higgins, la infraestructura ferroviaria histórica y equipamientos deportivos y culturales de escala metropolitana. Su principal limitación es la escasa articulación entre recursos y la conectividad deficiente con otros polos turísticos.","Mejorar la conectividad territorial y consolidar circuitos que integren patrimonio ferroviario, recreación, deporte e identidad barrial."]];
-document.getElementById("fodaBarrial").innerHTML=FB.map(([k,n,t,d,s])=>`<article class="fb"><img src="${ASSETS.radars[k]}" alt="Gráfico de radar del sector ${n}: atractivos, servicios, entorno, demanda, capacidades y gobernanza"><div class="sec">${n}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="str"><b>Estrategia:</b> ${esc(s)}</div></article>`).join("");
+window.__SECSTRAT=Object.fromEntries(FB.map(r=>[r[0],r[4]]));document.querySelectorAll(".pcard[data-sec]").forEach(b=>{const t=window.__SECSTRAT[b.dataset.sec];if(t)b.querySelector(".cap span").textContent=t;});
+document.getElementById("fodaBarrial").innerHTML=FB.map(([k,n,t,d,s])=>`<article class="fb"><img src="${ASSETS.radars[k]}" alt="Gráfico de radar del sector ${n}: atractivos, servicios, entorno, demanda, capacidades y gobernanza"><div class="sec">${n}</div><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="str"><b>Estrategia:</b> ${esc(s)}<details class="secd"><summary>Oferta y servicios del sector</summary><p>${esc(SECTXT[k])}</p></details></div></article>`).join("");
 
 document.querySelector(".dnav").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();const el=document.querySelector(a.getAttribute("href"));if(el)el.scrollIntoView({behavior:"smooth",block:"start"});});
 document.getElementById("toStruct").addEventListener("click",()=>showTab("estructura"));
@@ -1417,5 +1538,4 @@ render();load();
 })();
 </script>
 
-</body>
-</html>
+</body></html>
